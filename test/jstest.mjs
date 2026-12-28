@@ -9,6 +9,8 @@
  */
 
 import { Command } from "commander";
+import assert from 'node:assert';
+import { test } from 'node:test';
 import { createTransport } from "nodemailer";
 import { testSmtpServer } from "../build/lib/test-smtp-server.js";
 
@@ -27,11 +29,14 @@ const commandOptions = commander.opts();
 
 const serverOptions = {};
 
+let debugLog = () => {};
+
 if (commandOptions.debug) {
   serverOptions.debug = console.log;
+  debugLog = console.log;
 }
 
-(async () => {
+void test("Send some emails", async () => {
   const smtpserver = new testSmtpServer(serverOptions);
   smtpserver.startServer();         // start listening
 
@@ -59,30 +64,22 @@ if (commandOptions.debug) {
   const mails = smtpserver.getEmails();
 
   // validate/dump emails
+  assert.strictEqual(mails.length, 2);
 
-  if (mails.length) {
-    let entry = 0;
+  let entry = 0;
 
-    for (const mail of mails) {
-      console.log(`Checking mail entry <${entry}>`);
-      console.log(mail.envelope);
-      const parsed = await mail.getParsed();
+  for (const mail of mails) {
+    debugLog(`Checking mail entry <${entry}>`);
+    debugLog(mail.envelope);
+    const parsed = await mail.getParsed();
 
-      if (parsed.messageId !== messageId[entry]) {
-        throw new Error(`Messageids do not match for email ${entry} <${parsed.messageId}> <${messageId[entry]}>`);
-      }
+    assert.strictEqual(parsed.messageId, messageId[entry]);
 
-      console.log(JSON.stringify(parsed, null, 2));
-      entry++;
-    }
-  } else {
-    throw new Error("No emails captured when expected");
+    debugLog(JSON.stringify(parsed, null, 2));
+    entry++;
   }
 
-  smtpserver.stopServer();          // terminate server
-})().catch((reason) => {
-  console.log(`Caught error ${reason}:\n${reason.stack}\n`);
-  process.exit(1);
+  smtpserver.stopServer();            // terminate server
 });
 
 /**
