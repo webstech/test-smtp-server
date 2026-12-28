@@ -79,7 +79,21 @@ void test("Send some emails", async () => {
     entry++;
   }
 
-  smtpserver.stopServer();            // terminate server
+  smtpserver.stopServer();          // terminate server
+});
+
+void test("Test good debug", async () => {
+  const smtpserver = new testSmtpServer({ debug: console.log });
+  smtpserver.startServer();         // start listening
+
+  smtpserver.stopServer();          // terminate server
+});
+
+void test("Test bad debug", { expectFailure: true }, async () => {
+  const smtpserver = new testSmtpServer({ debug: true });
+  smtpserver.startServer();         // start listening
+
+  smtpserver.stopServer();          // terminate server
 });
 
 /**

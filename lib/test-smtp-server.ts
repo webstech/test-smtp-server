@@ -77,7 +77,13 @@ export class testSmtpServer {
       }
 
       if (options.debug) {
-        this.debug = options.debug;
+        if (typeof options.debug === "function") {
+            this.debug = options.debug;
+        }
+        else
+        {
+            throw new Error(`debug nust be a function and not a ${typeof options.debug}`)
+        }
       }
     }
 

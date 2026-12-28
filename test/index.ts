@@ -85,7 +85,14 @@ void test("Send some emails", async (): Promise<void> => {
     entry++;
   }
 
-  smtpserver.stopServer();            // terminate server
+  smtpserver.stopServer();          // terminate server
+});
+
+void test("Test good debug", async (): Promise<void> => {
+  const smtpserver = new testSmtpServer({ debug: console.log });
+  smtpserver.startServer();         // start listening
+
+  smtpserver.stopServer();          // terminate server
 });
 
 /**
