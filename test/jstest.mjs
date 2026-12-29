@@ -89,11 +89,17 @@ void test("Test good debug", async () => {
   smtpserver.stopServer();          // terminate server
 });
 
-void test("Test bad debug", { expectFailure: true }, async () => {
-  const smtpserver = new testSmtpServer({ debug: true });
-  smtpserver.startServer();         // start listening
+void test("Test bad debug", async () => {
+  const checker = (debugFlag) => {
+    const smtpserver = new testSmtpServer({ debug: debugFlag });
+    smtpserver.startServer();         // start listening
 
-  smtpserver.stopServer();          // terminate server
+    smtpserver.stopServer();          // terminate server
+  };
+
+  // false does not fail because it is the same as not specifying the `debug` option
+  assert.doesNotThrow( () => {checker( false )}, /debug nust be a function/ );
+  assert.throws( () => {checker( true )}, /debug nust be a function/ );
 });
 
 /**
