@@ -79,7 +79,7 @@ void test("Send some emails", async (): Promise<void> => {
     debugLog(mail.envelope);
     const parsed = await mail.getParsed();
 
-    assert.strictEqual(parsed.messageId, messageId[entry]);
+    assert.strictEqual(parsed.messageId, messageId.at(entry));
 
     debugLog(JSON.stringify(parsed, null, 2));
     entry++;
@@ -88,7 +88,7 @@ void test("Send some emails", async (): Promise<void> => {
   smtpserver.stopServer();          // terminate server
 });
 
-void test("Test good debug", async (): Promise<void> => {
+void test("Test good debug", (): void => {
   const smtpserver = new testSmtpServer({ debug: console.log });
   smtpserver.startServer();         // start listening
 

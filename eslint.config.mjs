@@ -30,14 +30,6 @@ export default defineConfig([
     },
 
     rules: {
-      "@stylistic/function-call-argument-newline": [
-        "warn",
-        "consistent",
-      ],
-      "@stylistic/function-paren-newline": [
-        "error",
-        "consistent",
-      ],
       "@stylistic/max-len": [
         "error",
         {

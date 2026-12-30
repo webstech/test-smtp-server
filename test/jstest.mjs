@@ -73,7 +73,7 @@ void test("Send some emails", async () => {
     debugLog(mail.envelope);
     const parsed = await mail.getParsed();
 
-    assert.strictEqual(parsed.messageId, messageId[entry]);
+    assert.strictEqual(parsed.messageId, messageId.at(entry));
 
     debugLog(JSON.stringify(parsed, null, 2));
     entry++;
